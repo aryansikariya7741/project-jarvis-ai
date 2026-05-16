@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import { sendMessageToJarvis } from "./services/jarvisApi";
 
 function App() {
   const [transcripts, setTranscripts] = useState([
@@ -13,7 +14,7 @@ function App() {
   const [status, setStatus] = useState("STANDBY");
   const [isListening, setIsListening] = useState(false);
 
-  const handleSendCommand = () => {
+  const handleSendCommand = async () => {
     if (!command.trim()) return;
 
     const userCommand = command.trim();
@@ -30,17 +31,17 @@ function App() {
     setStatus("PROCESSING");
     setIsListening(false);
 
-    setTimeout(() => {
-      setTranscripts((prev) => [
-        ...prev,
-        {
-          type: "jarvis",
-          text: "Command received. Backend connection will be added in the next phase.",
-        },
-      ]);
+    const response = await sendMessageToJarvis(userCommand);
 
-      setStatus("STANDBY");
-    }, 900);
+    setTranscripts((prev) => [
+      ...prev,
+      {
+        type: "jarvis",
+        text: response.reply,
+      },
+    ]);
+
+    setStatus("STANDBY");
   };
 
   const handleMicClick = () => {
@@ -77,6 +78,11 @@ function App() {
                 <small>Ready</small>
               </div>
 
+              <div className="module-item active">
+                <span>Backend Link</span>
+                <small>Active</small>
+              </div>
+
               <div className="module-item">
                 <span>AI Brain</span>
                 <small>Pending</small>
@@ -96,7 +102,7 @@ function App() {
 
           <div className="panel-card small-card">
             <h3>Current Phase</h3>
-            <p>Phase 2: Frontend Setup</p>
+            <p>Phase 4: Frontend and Backend Connection</p>
           </div>
         </section>
 
@@ -116,7 +122,13 @@ function App() {
 
           <div className="core-info">
             <p>Neural voice interface initialized</p>
-            <h2>{status === "LISTENING" ? "Listening..." : status === "PROCESSING" ? "Processing command..." : "Awaiting command"}</h2>
+            <h2>
+              {status === "LISTENING"
+                ? "Listening..."
+                : status === "PROCESSING"
+                ? "Processing command..."
+                : "Awaiting command"}
+            </h2>
           </div>
 
           <div className="voice-controls">
