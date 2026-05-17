@@ -4,7 +4,7 @@ from tools.local_action_tool import handle_local_laptop_action
 from memory.memory_manager import handle_memory_action
 
 
-def route_action(user_message: str, intent_result: dict):
+def route_action(user_message: str, intent_result: dict, approved: bool = False):
     """
     Routes the user command to the correct module based on detected intent.
     """

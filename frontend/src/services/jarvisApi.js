@@ -27,3 +27,55 @@ export const sendMessageToJarvis = async (message) => {
     };
   }
 };
+
+export const approvePendingAction = async (actionId) => {
+  try {
+    const response = await fetch(getApiUrl(API_ENDPOINTS.APPROVE_ACTION), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ action_id: actionId }),
+    });
+
+    if (!response.ok) {
+      throw new Error("Approve request failed");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("A.S.T.R.A Approve Error:", error);
+
+    return {
+      success: false,
+      reply: "Unable to approve the pending action.",
+      error: error.message,
+    };
+  }
+};
+
+export const cancelPendingAction = async (actionId) => {
+  try {
+    const response = await fetch(getApiUrl(API_ENDPOINTS.CANCEL_ACTION), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ action_id: actionId }),
+    });
+
+    if (!response.ok) {
+      throw new Error("Cancel request failed");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("A.S.T.R.A Cancel Error:", error);
+
+    return {
+      success: false,
+      reply: "Unable to cancel the pending action.",
+      error: error.message,
+    };
+  }
+};

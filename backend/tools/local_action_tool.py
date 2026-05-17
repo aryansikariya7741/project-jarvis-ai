@@ -58,6 +58,40 @@ SAFE_FILE_EXTENSIONS = {
 }
 
 
+RISKY_ACTION_KEYWORDS = [
+    "delete",
+    "remove",
+    "erase",
+    "wipe",
+    "clear",
+    "format",
+    "rename",
+    "move",
+    "edit",
+    "modify",
+    "overwrite",
+    "run command",
+    "execute command",
+    "terminal command",
+    "shell command",
+    "shutdown",
+    "restart",
+    "reboot",
+    "sleep",
+    "lock",
+    "logout",
+    "log out",
+    "install",
+    "uninstall",
+    "system settings",
+    "change settings",
+    "send email",
+    "send message",
+    "send whatsapp",
+    "send sms",
+]
+
+
 def get_desktop_path():
     return Path.home() / "Desktop"
 
@@ -94,6 +128,10 @@ def sanitize_name(name: str):
 
 
 def open_website(url_or_name: str):
+    """
+    Opens a website in the default browser.
+    """
+
     target = normalize_text(url_or_name)
 
     if target in COMMON_WEBSITES:
@@ -117,6 +155,10 @@ def open_website(url_or_name: str):
 
 
 def open_application(app_name: str):
+    """
+    Opens an application safely.
+    """
+
     normalized_name = normalize_text(app_name)
     app_to_open = SAFE_APP_ALIASES.get(normalized_name, app_name)
 
@@ -156,6 +198,10 @@ def open_application(app_name: str):
 
 
 def open_folder(folder_name_or_path: str):
+    """
+    Opens a folder using the system file explorer.
+    """
+
     target = normalize_text(folder_name_or_path)
 
     if target in ["desktop", "my desktop"]:
@@ -215,6 +261,10 @@ def open_folder(folder_name_or_path: str):
 
 
 def create_folder(folder_name: str, location: str = "desktop"):
+    """
+    Creates a folder in a safe known location.
+    """
+
     if not folder_name or not folder_name.strip():
         return {
             "success": False,
@@ -248,6 +298,10 @@ def create_folder(folder_name: str, location: str = "desktop"):
 
 
 def create_file(file_name: str, content: str = "", location: str = "desktop"):
+    """
+    Creates a safe file in a safe known location.
+    """
+
     if not file_name or not file_name.strip():
         return {
             "success": False,
@@ -309,6 +363,10 @@ def create_file(file_name: str, content: str = "", location: str = "desktop"):
 
 
 def extract_name_after_keywords(text: str, keywords: list):
+    """
+    Extracts file/folder name from a natural language command.
+    """
+
     extracted = text
 
     for keyword in keywords:
@@ -322,14 +380,67 @@ def extract_name_after_keywords(text: str, keywords: list):
         .replace("in desktop", "")
         .replace("in my desktop", "")
         .replace("inside desktop", "")
+        .replace("on my downloads", "")
+        .replace("in downloads", "")
+        .replace("in my downloads", "")
+        .replace("on my documents", "")
+        .replace("in documents", "")
+        .replace("in my documents", "")
         .strip()
     )
 
     return extracted
 
 
-def detect_local_action(user_message: str):
+def detect_location(user_message: str):
+    """
+    Detects target location from user command.
+    """
+
     text = normalize_text(user_message)
+
+    if "download" in text:
+        return "downloads"
+
+    if "document" in text:
+        return "documents"
+
+    return "desktop"
+
+
+def detect_risky_action(text: str):
+    """
+    Detects risky local action commands.
+    """
+
+    matched_keywords = []
+
+    for keyword in RISKY_ACTION_KEYWORDS:
+        if keyword in text:
+            matched_keywords.append(keyword)
+
+    if not matched_keywords:
+        return None
+
+    return {
+        "action": "risky_operation",
+        "target": None,
+        "requires_confirmation": True,
+        "matched_keywords": matched_keywords
+    }
+
+
+def detect_local_action(user_message: str):
+    """
+    Rule-based detector for local laptop actions.
+    """
+
+    text = normalize_text(user_message)
+
+    risky_action = detect_risky_action(text)
+
+    if risky_action:
+        return risky_action
 
     if "open youtube" in text:
         return {
@@ -361,6 +472,30 @@ def detect_local_action(user_message: str):
             "target": "chatgpt"
         }
 
+    if "open linkedin" in text:
+        return {
+            "action": "open_website",
+            "target": "linkedin"
+        }
+
+    if "open instagram" in text:
+        return {
+            "action": "open_website",
+            "target": "instagram"
+        }
+
+    if "open reddit" in text:
+        return {
+            "action": "open_website",
+            "target": "reddit"
+        }
+
+    if "open stackoverflow" in text or "open stack overflow" in text:
+        return {
+            "action": "open_website",
+            "target": "stackoverflow"
+        }
+
     if text.startswith("open "):
         target = text.replace("open ", "", 1).strip()
 
@@ -376,7 +511,7 @@ def detect_local_action(user_message: str):
                 "target": target
             }
 
-        if target in ["desktop", "downloads", "documents"]:
+        if target in ["desktop", "downloads", "download", "documents", "document"]:
             return {
                 "action": "open_folder",
                 "target": target
@@ -399,7 +534,7 @@ def detect_local_action(user_message: str):
         return {
             "action": "create_folder",
             "target": folder_name,
-            "location": "desktop"
+            "location": detect_location(user_message)
         }
 
     if "create file" in text or "make file" in text:
@@ -415,7 +550,7 @@ def detect_local_action(user_message: str):
             "action": "create_file",
             "target": file_name,
             "content": "",
-            "location": "desktop"
+            "location": detect_location(user_message)
         }
 
     if "create txt" in text or "make txt" in text:
@@ -424,6 +559,9 @@ def detect_local_action(user_message: str):
             ["create txt", "make txt"]
         )
 
+        if not file_name:
+            file_name = "astra_note.txt"
+
         if not file_name.endswith(".txt"):
             file_name += ".txt"
 
@@ -431,7 +569,7 @@ def detect_local_action(user_message: str):
             "action": "create_file",
             "target": file_name,
             "content": "",
-            "location": "desktop"
+            "location": detect_location(user_message)
         }
 
     return {
@@ -441,8 +579,28 @@ def detect_local_action(user_message: str):
 
 
 def execute_local_action(action_details: dict):
+    """
+    Executes safe local actions only.
+    Risky actions are blocked from direct execution.
+    """
+
     action = action_details.get("action")
     target = action_details.get("target")
+
+    if action == "risky_operation":
+        return {
+            "success": False,
+            "message": (
+                "This action is considered risky and cannot be executed directly. "
+                "It must go through the safety permission layer first."
+            ),
+            "data": {
+                "action": action,
+                "target": target,
+                "requires_confirmation": True,
+                "matched_keywords": action_details.get("matched_keywords", [])
+            }
+        }
 
     if action == "open_website":
         return open_website(target)
@@ -477,6 +635,10 @@ def execute_local_action(action_details: dict):
 
 
 def handle_local_laptop_action(user_message: str, action_plan: list):
+    """
+    Handles safe local laptop actions.
+    """
+
     action_details = detect_local_action(user_message)
     execution = execute_local_action(action_details)
 
