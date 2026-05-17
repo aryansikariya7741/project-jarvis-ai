@@ -53,6 +53,9 @@ function ChatPage() {
         intent: response.intent,
         requiredTool: response.required_tool,
         confidence: response.confidence,
+        route: response.route,
+        executionStatus: response.execution_status,
+        executionResult: response.execution_result,
         steps: response.action_plan,
       });
     }
@@ -107,14 +110,16 @@ function ChatPage() {
               <h2>Planned Execution Sequence</h2>
             </div>
 
-            <div className="intent-pill">
-              {currentPlan.intent}
-            </div>
+            <div className="intent-pill">{currentPlan.intent}</div>
           </div>
 
           <div className="plan-meta">
             <span>Tool: {currentPlan.requiredTool}</span>
-            <span>Confidence: {Math.round((currentPlan.confidence || 0) * 100)}%</span>
+            <span>Route: {currentPlan.route}</span>
+            <span>Status: {currentPlan.executionStatus}</span>
+            <span>
+              Confidence: {Math.round((currentPlan.confidence || 0) * 100)}%
+            </span>
           </div>
 
           <div className="action-steps">
@@ -134,6 +139,12 @@ function ChatPage() {
               </div>
             ))}
           </div>
+
+          {currentPlan.executionResult?.message && (
+            <div className="execution-note">
+              <strong>Router Note:</strong> {currentPlan.executionResult.message}
+            </div>
+          )}
         </section>
       )}
 
@@ -152,3 +163,6 @@ function ChatPage() {
 }
 
 export default ChatPage;
+
+
+

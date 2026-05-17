@@ -174,3 +174,17 @@ input:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+.execution-note {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(0, 221, 255, 0.08);
+  border: 1px solid rgba(0, 221, 255, 0.16);
+  color: #aeefff;
+  line-height: 1.5;
+}
+
+.execution-note strong {
+  color: #00ffd5;
+}
