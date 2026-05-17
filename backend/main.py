@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
+from agents.ai_agent import get_jarvis_response
+
 load_dotenv()
 
 app = FastAPI(
@@ -45,11 +47,20 @@ def health_check():
 
 @app.post("/chat")
 def chat_with_jarvis(request: ChatRequest):
-    user_message = request.message
+    user_message = request.message.strip()
+
+    if not user_message:
+        return {
+            "success": False,
+            "reply": "Please enter a command or message.",
+            "source": "backend"
+        }
+
+    ai_reply = get_jarvis_response(user_message)
 
     return {
         "success": True,
         "user_message": user_message,
-        "reply": f"Command received: {user_message}. Backend connection is working successfully.",
-        "source": "backend"
+        "reply": ai_reply,
+        "source": "ollama-local-model"
     }
