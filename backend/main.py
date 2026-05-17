@@ -4,6 +4,7 @@ from pydantic import BaseModel
 from dotenv import load_dotenv
 
 from agents.ai_agent import get_jarvis_response
+from agents.intent_agent import detect_intent_and_plan
 
 load_dotenv()
 
@@ -53,14 +54,45 @@ def chat_with_jarvis(request: ChatRequest):
         return {
             "success": False,
             "reply": "Please enter a command or message.",
+            "intent": "unknown",
+            "action_required": False,
+            "action_plan": [],
+            "required_tool": "none",
+            "confidence": 0.0,
             "source": "backend"
         }
 
-    ai_reply = get_jarvis_response(user_message)
+    intent_result = detect_intent_and_plan(user_message)
+
+    intent = intent_result.get("intent", "unknown")
+    action_required = intent_result.get("action_required", False)
+
+    if intent == "chat_response" and action_required is False:
+        ai_reply = get_jarvis_response(user_message)
+
+        return {
+            "success": True,
+            "user_message": user_message,
+            "reply": ai_reply,
+            "intent": intent,
+            "action_required": False,
+            "action_plan": [],
+            "required_tool": "none",
+            "confidence": intent_result.get("confidence", 0.0),
+            "source": "ollama-local-model"
+        }
 
     return {
         "success": True,
         "user_message": user_message,
-        "reply": ai_reply,
-        "source": "ollama-local-model"
+        "reply": intent_result.get(
+            "reply",
+            "I have prepared an action plan for this command."
+        ),
+        "intent": intent,
+        "action_required": action_required,
+        "action_plan": intent_result.get("action_plan", []),
+        "required_tool": intent_result.get("required_tool", "none"),
+        "confidence": intent_result.get("confidence", 0.0),
+        "source": "intent-planner"
     }

@@ -43,3 +43,134 @@ input:disabled {
     transform: scale(1.2);
   }
 }
+
+
+.action-plan-section {
+  position: relative;
+  z-index: 2;
+  margin-top: 26px;
+  border: 1px solid rgba(0, 255, 213, 0.28);
+  background: rgba(3, 24, 38, 0.78);
+  border-radius: 24px;
+  padding: 20px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 42px rgba(0, 255, 213, 0.1);
+}
+
+.action-plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.action-plan-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.intent-pill {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 255, 213, 0.35);
+  color: #00ffd5;
+  background: rgba(0, 255, 213, 0.08);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.plan-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.plan-meta span {
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(0, 221, 255, 0.08);
+  border: 1px solid rgba(0, 221, 255, 0.16);
+  color: #aeefff;
+  font-size: 13px;
+}
+
+.action-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.action-step {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(0, 221, 255, 0.12);
+}
+
+.step-number {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 255, 213, 0.12);
+  border: 1px solid rgba(0, 255, 213, 0.35);
+  color: #00ffd5;
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(0, 255, 213, 0.12);
+}
+
+.step-content h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #eaffff;
+}
+
+.step-content p {
+  margin: 0;
+  color: #aeefff;
+  line-height: 1.5;
+}
+
+.step-footer {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.step-footer span,
+.step-footer small {
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.step-footer span {
+  background: rgba(0, 221, 255, 0.08);
+  color: #9defff;
+}
+
+.step-footer small {
+  background: rgba(255, 209, 102, 0.12);
+  color: #ffd166;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+  .action-plan-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .action-step {
+    grid-template-columns: 1fr;
+  }
+}

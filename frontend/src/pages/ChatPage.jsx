@@ -17,6 +17,7 @@ function ChatPage() {
   const [status, setStatus] = useState("STANDBY");
   const [isListening, setIsListening] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [currentPlan, setCurrentPlan] = useState(null);
 
   const handleSendCommand = async () => {
     if (!command.trim() || isProcessing) return;
@@ -32,6 +33,7 @@ function ChatPage() {
     ]);
 
     setCommand("");
+    setCurrentPlan(null);
     setStatus("PROCESSING");
     setIsListening(false);
     setIsProcessing(true);
@@ -45,6 +47,15 @@ function ChatPage() {
         text: response.reply,
       },
     ]);
+
+    if (response.action_required && response.action_plan?.length > 0) {
+      setCurrentPlan({
+        intent: response.intent,
+        requiredTool: response.required_tool,
+        confidence: response.confidence,
+        steps: response.action_plan,
+      });
+    }
 
     setStatus("STANDBY");
     setIsProcessing(false);
@@ -87,6 +98,44 @@ function ChatPage() {
 
         <SystemPanels position="right" />
       </main>
+
+      {currentPlan && (
+        <section className="action-plan-section">
+          <div className="action-plan-header">
+            <div>
+              <p className="eyebrow">ACTION ROADMAP</p>
+              <h2>Planned Execution Sequence</h2>
+            </div>
+
+            <div className="intent-pill">
+              {currentPlan.intent}
+            </div>
+          </div>
+
+          <div className="plan-meta">
+            <span>Tool: {currentPlan.requiredTool}</span>
+            <span>Confidence: {Math.round((currentPlan.confidence || 0) * 100)}%</span>
+          </div>
+
+          <div className="action-steps">
+            {currentPlan.steps.map((step) => (
+              <div className="action-step" key={step.step}>
+                <div className="step-number">{step.step}</div>
+
+                <div className="step-content">
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+
+                  <div className="step-footer">
+                    <span>{step.tool}</span>
+                    <small>{step.status}</small>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="transcript-section">
         <TranscriptFeed transcripts={transcripts} isProcessing={isProcessing} />
