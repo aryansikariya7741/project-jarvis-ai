@@ -4,7 +4,9 @@ function CommandInput({ command, setCommand, onSend, isProcessing }) {
       <input
         type="text"
         placeholder={
-          isProcessing ? "Jarvis is processing..." : "Type a command for Jarvis..."
+          isProcessing
+            ? "A.S.T.R.A is processing..."
+            : "Type a command for A.S.T.R.A..."
         }
         value={command}
         disabled={isProcessing}

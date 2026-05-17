@@ -9,8 +9,8 @@ from agents.action_router import route_action
 load_dotenv()
 
 app = FastAPI(
-    title="Jarvis AI Backend",
-    description="Backend server for Jarvis AI Assistant",
+    title="A.S.T.R.A AI Backend",
+    description="Backend server for Adaptive System for Task Routing & Assistance",
     version="1.0.0"
 )
 
@@ -33,7 +33,7 @@ class ChatRequest(BaseModel):
 @app.get("/")
 def home():
     return {
-        "message": "Jarvis AI Backend is running successfully",
+        "message": "A.S.T.R.A AI Backend is running successfully",
         "status": "online"
     }
 
@@ -42,12 +42,12 @@ def home():
 def health_check():
     return {
         "status": "healthy",
-        "service": "Jarvis AI Backend"
+        "service": "A.S.T.R.A AI Backend"
     }
 
 
 @app.post("/chat")
-def chat_with_jarvis(request: ChatRequest):
+def chat_with_astra(request: ChatRequest):
     user_message = request.message.strip()
 
     if not user_message:

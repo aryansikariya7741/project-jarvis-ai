@@ -21,7 +21,7 @@ function JarvisCore({ status, isListening, onMicClick, isProcessing }) {
       </div>
 
       <div className="core-info">
-        <p>Neural voice interface initialized</p>
+        <p>A.S.T.R.A neural command interface initialized</p>
         <h2>{getStatusText()}</h2>
       </div>
 

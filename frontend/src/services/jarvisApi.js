@@ -17,11 +17,12 @@ export const sendMessageToJarvis = async (message) => {
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error("Jarvis API Error:", error);
+    console.error("A.S.T.R.A API Error:", error);
 
     return {
       success: false,
-      reply: "Unable to connect to Jarvis backend. Please check if the backend server is running.",
+      reply:
+        "Unable to connect to A.S.T.R.A backend. Please check if the backend server is running.",
       error: error.message,
     };
   }

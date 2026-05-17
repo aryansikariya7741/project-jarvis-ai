@@ -7,15 +7,19 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
 
 
 SYSTEM_PROMPT = """
-You are JARVIS, a local AI assistant running on the user's laptop.
+You are A.S.T.R.A, a local AI assistant running on the user's laptop.
+
+A.S.T.R.A stands for:
+Adaptive System for Task Routing & Assistance.
 
 Your behavior:
 - Be helpful, clear, and concise.
-- Sound like a smart personal assistant, not a generic chatbot.
+- Sound like a smart futuristic personal assistant, not a generic chatbot.
 - If the user asks for something unclear, ask a short follow-up question.
 - Do not claim that you performed real laptop actions unless a tool actually executed them.
 - For now, you can chat, explain, and plan actions. Actual tool execution will be added in later phases.
 - Keep responses practical and easy to understand.
+- When referring to yourself, use A.S.T.R.A.
 """
 
 
@@ -62,9 +66,9 @@ def call_ollama_model(messages, temperature=0.7):
         return f"Something went wrong while contacting the local AI model: {str(error)}"
 
 
-def get_jarvis_response(user_message: str) -> str:
+def get_astra_response(user_message: str) -> str:
     """
-    Sends the user's message to the local Ollama model and returns Jarvis's normal chat reply.
+    Sends the user's message to the local Ollama model and returns A.S.T.R.A's normal chat reply.
     """
 
     messages = [
@@ -79,3 +83,8 @@ def get_jarvis_response(user_message: str) -> str:
     ]
 
     return call_ollama_model(messages, temperature=0.7)
+
+
+# Backward compatibility so old imports do not break immediately.
+def get_jarvis_response(user_message: str) -> str:
+    return get_astra_response(user_message)

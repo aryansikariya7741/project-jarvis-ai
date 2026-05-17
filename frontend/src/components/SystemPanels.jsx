@@ -21,8 +21,18 @@ function SystemPanels({ position }) {
               <small>Active</small>
             </div>
 
+            <div className="module-item active">
+              <span>Intent Detection</span>
+              <small>Active</small>
+            </div>
+
+            <div className="module-item active">
+              <span>Action Router</span>
+              <small>Active</small>
+            </div>
+
             <div className="module-item">
-              <span>AI Brain</span>
+              <span>Tool Execution</span>
               <small>Pending</small>
             </div>
 
@@ -35,7 +45,7 @@ function SystemPanels({ position }) {
 
         <div className="panel-card small-card">
           <h3>Current Phase</h3>
-          <p>Phase 5: Basic Chat Interface Development</p>
+          <p>Phase 8: Action Router Development</p>
         </div>
       </section>
     );
@@ -44,21 +54,22 @@ function SystemPanels({ position }) {
   return (
     <section className="right-panel">
       <div className="panel-card">
-        <h3>Chat Features</h3>
+        <h3>A.S.T.R.A Abilities</h3>
 
         <ul className="ability-list">
-          <li>User message display</li>
-          <li>Assistant response display</li>
-          <li>Backend response handling</li>
-          <li>Thinking status</li>
-          <li>Auto-scroll transcripts</li>
-          <li>Responsive interface</li>
+          <li>Normal AI conversation</li>
+          <li>Intent classification</li>
+          <li>Action roadmap generation</li>
+          <li>Task routing</li>
+          <li>Internet task planning</li>
+          <li>Local laptop task planning</li>
+          <li>Memory task planning</li>
         </ul>
       </div>
 
       <div className="panel-card small-card">
         <h3>Assistant Mode</h3>
-        <p>Frontend chat console connected to backend server</p>
+        <p>A.S.T.R.A command console connected to backend router</p>
       </div>
     </section>
   );

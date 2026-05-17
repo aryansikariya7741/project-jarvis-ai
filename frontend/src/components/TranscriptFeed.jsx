@@ -9,6 +9,11 @@ function TranscriptFeed({ transcripts, isProcessing }) {
     }
   }, [transcripts, isProcessing]);
 
+  const getSpeakerName = (type) => {
+    if (type === "user") return "YOU";
+    return "A.S.T.R.A";
+  };
+
   return (
     <>
       <div className="transcript-header">
@@ -23,14 +28,14 @@ function TranscriptFeed({ transcripts, isProcessing }) {
       <div className="transcript-feed" ref={feedRef}>
         {transcripts.map((item, index) => (
           <div key={index} className={`transcript-line ${item.type}`}>
-            <span>{item.type === "user" ? "YOU" : "JARVIS"}</span>
+            <span>{getSpeakerName(item.type)}</span>
             <p>{item.text}</p>
           </div>
         ))}
 
         {isProcessing && (
-          <div className="transcript-line jarvis thinking-line">
-            <span>JARVIS</span>
+          <div className="transcript-line astra thinking-line">
+            <span>A.S.T.R.A</span>
             <p>
               <span className="thinking-dot"></span>
               <span className="thinking-dot"></span>

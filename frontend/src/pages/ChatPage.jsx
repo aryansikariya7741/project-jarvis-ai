@@ -8,8 +8,8 @@ import SystemPanels from "../components/SystemPanels";
 function ChatPage() {
   const [transcripts, setTranscripts] = useState([
     {
-      type: "jarvis",
-      text: "Systems online. Awaiting your command.",
+      type: "astra",
+      text: "A.S.T.R.A systems online. Awaiting your command.",
     },
   ]);
 
@@ -43,7 +43,7 @@ function ChatPage() {
     setTranscripts((prev) => [
       ...prev,
       {
-        type: "jarvis",
+        type: "astra",
         text: response.reply,
       },
     ]);
@@ -79,8 +79,11 @@ function ChatPage() {
 
       <header className="top-bar">
         <div>
-          <p className="eyebrow">PROJECT JARVIS AI</p>
-          <h1>J.A.R.V.I.S</h1>
+          <p className="eyebrow">PROJECT A.S.T.R.A AI</p>
+          <h1>A.S.T.R.A</h1>
+          <p className="astra-subtitle">
+            Adaptive System for Task Routing & Assistance
+          </p>
         </div>
 
         <div className={`system-status ${status.toLowerCase()}`}>
@@ -163,6 +166,3 @@ function ChatPage() {
 }
 
 export default ChatPage;
-
-
-
