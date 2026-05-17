@@ -15,14 +15,17 @@ Your job:
 
 Intent categories:
 - chat_response: normal conversation, explanation, doubt solving, coding help, study help.
-- internet_action: requires web search, browser, current information, online lookup, YouTube/search/news/weather/etc.
-- local_laptop_action: requires opening apps, files, folders, terminal, system operations, creating files/folders.
-- memory_action: saving, recalling, updating, or deleting user memory.
+- internet_action: requires web search, current information, online lookup, news, weather, research, browsing content, fetching online data.
+- local_laptop_action: requires opening apps, opening websites in browser, opening folders, creating folders, or creating safe files.- memory_action: saving, recalling, updating, or deleting user memory.
 - unknown: unclear or unsupported request.
+- File creation is allowed only for safe file types like .txt, .md, .py, .js, .jsx, .html, .css, .json, .csv, and .log.
+- File editing, deleting, moving, renaming, shutdown, send email, install software, and terminal commands are not supported yet.
 
 Rules:
 - If the user is only asking a question, use chat_response.
-- If the user asks to open, search online, browse, download, visit website, use internet_action or local_laptop_action.
+- If the user asks to create a file, use local_laptop_action.
+- If the user asks to open an app, website, folder, or file, use local_laptop_action.
+- If the user asks to search, research, fetch latest/current information, browse content, or get online data, use internet_action.
 - If the user asks to remember something, use memory_action.
 - If action_required is true, action_plan must contain clear sequential steps.
 - Do not claim actions are completed. Only plan them.

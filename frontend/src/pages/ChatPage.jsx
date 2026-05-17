@@ -71,6 +71,16 @@ function ChatPage() {
     setStatus((prev) => (prev === "LISTENING" ? "STANDBY" : "LISTENING"));
   };
 
+  const getExecutionClass = () => {
+    if (!currentPlan?.executionStatus) return "";
+
+    if (currentPlan.executionStatus === "completed") return "success";
+    if (currentPlan.executionStatus === "failed") return "failed";
+    if (currentPlan.executionStatus === "planned_only") return "planned";
+
+    return "";
+  };
+
   return (
     <div className="jarvis-app">
       <div className="background-grid"></div>
@@ -119,7 +129,9 @@ function ChatPage() {
           <div className="plan-meta">
             <span>Tool: {currentPlan.requiredTool}</span>
             <span>Route: {currentPlan.route}</span>
-            <span>Status: {currentPlan.executionStatus}</span>
+            <span className={`execution-status-pill ${getExecutionClass()}`}>
+              Status: {currentPlan.executionStatus}
+            </span>
             <span>
               Confidence: {Math.round((currentPlan.confidence || 0) * 100)}%
             </span>
@@ -143,9 +155,28 @@ function ChatPage() {
             ))}
           </div>
 
+          {currentPlan.executionResult?.detected_action && (
+            <div className="detected-action-box">
+              <h3>Detected Local Action</h3>
+
+              <div className="detected-action-grid">
+                <span>Action</span>
+                <strong>
+                  {currentPlan.executionResult.detected_action.action}
+                </strong>
+
+                <span>Target</span>
+                <strong>
+                  {currentPlan.executionResult.detected_action.target || "N/A"}
+                </strong>
+              </div>
+            </div>
+          )}
+
           {currentPlan.executionResult?.message && (
-            <div className="execution-note">
-              <strong>Router Note:</strong> {currentPlan.executionResult.message}
+            <div className={`execution-note ${getExecutionClass()}`}>
+              <strong>Execution Result:</strong>{" "}
+              {currentPlan.executionResult.message}
             </div>
           )}
         </section>

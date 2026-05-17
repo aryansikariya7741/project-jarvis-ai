@@ -32,7 +32,47 @@ def route_action(user_message: str, intent_result: dict):
             }
         }
 
+    if intent == "local_laptop_action":
+        execution_result = handle_local_laptop_action(user_message, action_plan)
+
+        return {
+            "routed": True,
+            "route": "local_action_tool",
+            "executed": execution_result.get("executed", False),
+            "status": execution_result.get("status", "failed"),
+            "reply": execution_result.get("message", "Local laptop task handled."),
+            "execution_result": execution_result
+        }
+
     if intent == "internet_action":
+        lowered_message = user_message.lower()
+
+        website_opening_keywords = [
+            "open youtube",
+            "open google",
+            "open github",
+            "open gmail",
+            "open chatgpt",
+            "open linkedin",
+            "open instagram",
+            "open reddit",
+            "open stackoverflow",
+            "open website",
+            "open site"
+        ]
+
+        if any(keyword in lowered_message for keyword in website_opening_keywords):
+            execution_result = handle_local_laptop_action(user_message, action_plan)
+
+            return {
+                "routed": True,
+                "route": "local_action_tool",
+                "executed": execution_result.get("executed", False),
+                "status": execution_result.get("status", "failed"),
+                "reply": execution_result.get("message", "Website opening handled."),
+                "execution_result": execution_result
+            }
+
         execution_result = handle_internet_action(user_message, action_plan)
 
         return {
@@ -41,18 +81,6 @@ def route_action(user_message: str, intent_result: dict):
             "executed": execution_result.get("executed", False),
             "status": execution_result.get("status", "planned_only"),
             "reply": intent_result.get("reply", "Internet task has been routed."),
-            "execution_result": execution_result
-        }
-
-    if intent == "local_laptop_action":
-        execution_result = handle_local_laptop_action(user_message, action_plan)
-
-        return {
-            "routed": True,
-            "route": "local_action_tool",
-            "executed": execution_result.get("executed", False),
-            "status": execution_result.get("status", "planned_only"),
-            "reply": intent_result.get("reply", "Local laptop task has been routed."),
             "execution_result": execution_result
         }
 
